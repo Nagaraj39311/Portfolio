@@ -1,20 +1,99 @@
-# Nagaraj Kalburgi — Portfolio
-React + Vite + Tailwind + Framer Motion + Lenis + Lucide.
+# 🚀 Full-Stack Developer Portfolio
 
-    npm install
-    npm run dev
-    npm run build
+Welcome to my personal developer portfolio! This project showcases my skills, experience, projects, and journey as a **Computer Science Engineering student and aspiring Full-Stack Developer**.
 
-All content is in `src/data/content.js`. Search the repo for `TODO` to find what to replace.
+## 👨‍💻 About Me
 
-## Replace these placeholders
-| What | Where |
-|---|---|
-| Email, GitHub, LinkedIn, Student ID | `src/data/content.js` (`site`) |
-| Resume | `public/assets/resume.pdf` |
-| Profile photo | `public/assets/profile.jpg` |
-| Character (transparent WebM + PNG fallback) | `public/assets/character.webm`, `character.png` |
-| Project screenshots | `public/assets/projects/{workpulse,waste,python-dsa,sih}.jpg` |
-| Live demo URLs | `projects[].live` in `content.js` (button stays disabled while empty) |
+Hi, I'm **Nagaraj Kalburgi**, a third-year Computer Science Engineering student passionate about software development, problem-solving, and building practical applications.
 
-Missing media never breaks the layout: video → PNG → placeholder; photos/screenshots fall back to styled placeholders.
+I have a strong foundation in **Python, Java, C, Data Structures & Algorithms, DBMS, HTML, CSS, and JavaScript**. I enjoy learning new technologies and transforming ideas into clean, responsive, and user-friendly applications.
+
+## ✨ Portfolio Highlights
+
+* 👨‍💻 Professional introduction and developer profile
+* 🛠️ Technical skills and technologies
+* 💼 Academic and development experience
+* 🚀 Personal and academic projects
+* 🧠 Python, Java & DSA experience
+* 🌐 Web development experience
+* 📱 Fully responsive design
+* 🎨 Modern and interactive user interface
+* 📬 Contact section for professional opportunities
+* 🔗 Social and professional profile links
+
+## 🛠️ Technologies Used
+
+### Frontend
+
+* HTML5
+* CSS3
+* JavaScript
+* React.js
+
+### Programming
+
+* Python
+* Java
+* C
+
+### Computer Science
+
+* Data Structures & Algorithms
+* Object-Oriented Programming
+* DBMS
+* Algorithm Analysis & Design
+
+### Tools & Development
+
+* Git
+* GitHub
+* VS Code
+* REST APIs
+
+## 📂 Project Structure
+
+```text
+portfolio/
+├── public/
+├── src/
+│   ├── components/
+│   ├── assets/
+│   ├── App.*
+│   └── main.*
+├── package.json
+├── README.md
+└── ...
+```
+
+## 🎯 Purpose
+
+The main purpose of this portfolio is to create a professional online presence where I can showcase my technical skills, projects, experience, and continuous learning as a developer.
+
+It also serves as a platform for recruiters, companies, and fellow developers to learn more about my work and connect with me.
+
+## 📈 Currently Learning
+
+* Advanced Full-Stack Development
+* React.js
+* Backend Development
+* REST API Development
+* Database Management
+* Cloud & Deployment
+* Advanced Data Structures & Algorithms
+
+## 🌱 Future Improvements
+
+* Add more full-stack projects
+* Integrate backend services and databases
+* Add more interactive animations
+* Improve accessibility and performance
+* Deploy additional projects with live demos
+
+## 📫 Connect With Me
+
+I'm open to **internship opportunities, collaborative projects, and software development opportunities**.
+
+* GitHub: https://github.com/Nagaraj39311
+* Email:kalburginagaraj98@gmail.com
+* 
+
