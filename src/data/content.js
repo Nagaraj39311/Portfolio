@@ -6,7 +6,7 @@ export const site = {
   studentId: 'KUB24CSE138',
   email: 'YOUR-EMAIL@example.com',            // TODO: add your real email
   github: 'https://github.com/Nagaraj39311',
-  linkedin: 'https://www.linkedin.com/in/YOUR-LINKEDIN-USERNAME',   // TODO
+  linkedin: 'https://www.linkedin.com/in/nagaraj-kalburgi-a543b1306?utm_source=share_via&utm_content=profile&utm_medium=member_android',
   resume: '/assets/resume.pdf',
   eyebrow: 'CSE • 3RD YEAR • BALLARI',
   heroTitle: ['Full Stack ', 'Developer', '.'],
@@ -25,59 +25,106 @@ export const site = {
   contact: { heading: ["Let's build ", 'something', ' useful.'],
     text: "I'm open to internship opportunities, collaborative projects and conversations around software development." },
 }
-export const nav = [['About','about'],['Skills','skills'],['Work','work'],['Experience','experience'],['Achievements','achievements'],['Contact','contact']]
-export const skillFilters = ['All','Languages','Frontend','Backend','Databases','Tools']
+export const nav = [['About','about'],['Skills','skills'],['Work','work'],['Certifications','experience'],['Achievements','achievements'],['Contact','contact']]
+export const skillFilters = ['All','Frontend','Backend','Databases','Tools']
 export const skills = [
-  { k:'Py', name:'Python', cat:'Languages', focus:'Programming • DSA • OOP • Automation', desc:'Versatile programming language with experience in data structures, algorithms, object-oriented programming, exception handling, problem-solving, and application development. Used to build efficient solutions and practical projects.' },
-  { k:'Ja', name:'Java', cat:'Languages', focus:'OOP • DSA • Algorithms', desc:'Object-oriented programming with a strong understanding of classes, objects, inheritance, abstraction, polymorphism, exception handling, and algorithm implementation.' },
+  { k:'Py', name:'Python', cat:'Backend', focus:'Programming • DSA • OOP • Automation', desc:'Versatile programming language with experience in data structures, algorithms, object-oriented programming, exception handling, problem-solving, and application development. Used to build efficient solutions and practical projects.' },
+  { k:'Ja', name:'Java', cat:'Backend', focus:'OOP • DSA • Algorithms', desc:'Object-oriented programming with a strong understanding of classes, objects, inheritance, abstraction, polymorphism, exception handling, and algorithm implementation.' },
   { k:'C', name:'C', cat:'Languages', focus:'Programming Fundamentals • Memory • DSA', desc:'Strong foundation in programming fundamentals, pointers, memory management, functions, arrays, linked lists, stacks, queues, and other core data structures.' },
-  { k:'JS', name:'JavaScript', cat:'Languages', focus:'Web Development • DOM • APIs', desc:'Used to create interactive and dynamic web experiences. Familiar with functions, objects, arrays, events, DOM manipulation, asynchronous programming, and API integration.' },
+  { k:'JS', name:'JavaScript', cat:'Frontend', focus:'Web Development • DOM • APIs', desc:'Used to create interactive and dynamic web experiences. Familiar with functions, objects, arrays, events, DOM manipulation, asynchronous programming, and API integration.' },
   { k:'HT', name:'HTML', cat:'Frontend', focus:'Structure • Semantics • Forms', desc:'Building structured and semantic web pages using modern HTML elements, forms, tables, links, multimedia, lists, and accessible document structures.' },
   { k:'CS', name:'CSS', cat:'Frontend', focus:'Responsive Design • Animation • UI', desc:'Creating responsive and visually polished interfaces using Flexbox, Grid, positioning, transitions, animations, typography, and modern layout techniques.' },
-  { k:'Re', name:'React', cat:'Frontend', focus:'Components • Hooks • UI Development', desc:'Building reusable and interactive user interfaces using components, props, state, hooks, conditional rendering, event handling, and modern React development practices.' },
-  { k:'Nx', name:'Next.js', cat:'Frontend', focus:'React Framework • Routing • Full-Stack Web', desc:'Developing scalable web applications using React and Next.js features such as routing, API integration, reusable components, and modern rendering approaches.' },
-  { k:'Tw', name:'Tailwind CSS', cat:'Frontend', focus:'Utility-First • Responsive • Modern UI', desc:'Creating clean and responsive interfaces using utility classes, responsive breakpoints, layouts, spacing, typography, animations, and reusable design patterns.' },
-  { k:'Ap', name:'APIs', cat:'Backend', focus:'Integration • JSON • Client-Server Communication', desc:'Connecting applications with external and backend services through APIs. Understanding requests, responses, JSON data, HTTP methods, and frontend-backend communication.' },
   { k:'Sq', name:'SQL', cat:'Databases', focus:'Queries • Relational Data • Database Operations', desc:'Working with relational databases using SQL queries, joins, filtering, grouping, constraints, transactions, and CRUD operations.' },
   { k:'DB', name:'Databases', cat:'Databases', focus:'Data Management • Relationships • Normalization', desc:'Understanding database architecture, relational data, primary and foreign keys, relationships, normalization, constraints, transactions, and efficient data organization.' },
-  { k:'Gt', name:'Git', cat:'Tools', focus:'Version Control • Branching • Collaboration', desc:'Managing source code and tracking development changes using commits, branches, merges, history, and collaborative version-control workflows.' },
   { k:'GH', name:'GitHub', cat:'Tools', focus:'Repositories • Collaboration • Projects', desc:'Hosting and managing development projects, maintaining repositories, documenting work, collaborating through Git, and showcasing projects as part of a professional developer portfolio.' },
   { k:'VS', name:'VS Code', cat:'Tools', focus:'Development • Debugging • Productivity', desc:'Primary development environment for writing, testing, debugging, and managing programming projects with extensions, terminal integration, source control, and developer tools.' },
   { k:'DS', name:'Data Structures', cat:'Tools', focus:'Algorithms • Problem Solving • Efficiency', desc:'Understanding and implementing arrays, linked lists, stacks, queues, priority queues, trees, binary search trees, graphs, searching, sorting, and algorithmic problem-solving techniques.' },
 ]
 export const projects = [
-  { n:'01', title:'WorkPulse', subtitle:'Attendance Analytics',
-    desc:'Employee attendance and productivity analytics interface with dashboards, filters, metrics and employee-level insights.',
-    tech:['React','Python','Analytics','UI'], image:'/assets/projects/workpulse.jpg',
-    github:'https://github.com/YOUR-GITHUB-USERNAME/workpulse', live:'' }, // TODO: Replace with actual GitHub URL, live URL and project screenshot.
-  { n:'02', title:'Smart Waste Collection', subtitle:'Smart-city concept',
-    desc:'A real-world concept for overflow reporting, complaint tracking, route optimization and collection analytics.',
-    tech:['React','Maps','Analytics','Optimization'], image:'/assets/projects/smart-waste-dashboard.png',
-    images:['/assets/projects/smart-waste-dashboard.png','/assets/projects/smart-waste-map.png','/assets/projects/smart-waste-report-modal.png'],
-    github:'https://github.com/YOUR-GITHUB-USERNAME/smart-waste-collection', live:'' }, // TODO
-  { n:'03', title:'Python & DSA Lab', subtitle:'Problem solving',
+  { n:'01', title:'CareerIQ', subtitle:'AI Resume Analyzer',
+    desc:'An AI-powered career development platform that analyzes resumes, evaluates skills, identifies skill gaps, provides personalized career recommendations, and helps users discover relevant job opportunities.',
+    tech:['Python','FastAPI','HTML','CSS','JavaScript','SQL','AI / NLP','API Integration'],
+    image:'/assets/projects/careeriq-landing.png',
+    images:[
+      '/assets/projects/careeriq-landing.png',
+      '/assets/projects/careeriq-dashboard.png',
+      '/assets/projects/careeriq-profile.png',
+      '/assets/projects/careeriq-resume-analysis.png',
+      '/assets/projects/careeriq-skill-gap.png',
+      '/assets/projects/careeriq-roadmap.png',
+      '/assets/projects/careeriq-job-explorer.png',
+      '/assets/projects/careeriq-interview.png',
+    ],
+    github:'https://github.com/Nagaraj39311/CareerIQ', live:'https://careeriq-frontend-lac.vercel.app' },
+  { n:'02', title:'Python & DSA Lab', subtitle:'Problem solving',
     desc:'A growing collection of Python problem-solving work covering data structures, algorithms, recursion, queues, trees, graphs and object-oriented programming.',
     tech:['Python','DSA','OOP','Algorithms'], image:'/assets/projects/python-dsa.jpg',
     github:'https://github.com/YOUR-GITHUB-USERNAME/python-dsa', live:'' }, // TODO
-  { n:'04', title:'AI Railway Block Planning', subtitle:'Smart India Hackathon',
+  { n:'03', title:'AI Railway Block Planning', subtitle:'Smart India Hackathon',
     desc:'An AI-powered automatic block planning concept for Indian Railways, developed for the Smart India Hackathon internal round. Selected for the Smart India Hackathon internal round.',
     tech:['AI','Optimization','SIH','Problem Solving'], image:'/assets/projects/sih.jpg',
     github:'https://github.com/YOUR-GITHUB-USERNAME/sih-railway', live:'' }, // TODO
 ]
-export const timeline = [
-  { date:'2025 — 2028', title:'B.Tech — Computer Science & Engineering', org:'Kishkinda University, Ballari',
-    desc:'Currently pursuing Computer Science & Engineering with a strong focus on programming, algorithms, databases and software development.', extra:'CGPA: 9.05' },
-  { date:'Ongoing', title:'Java & ADAA – Academic Experience', org:'Kishkinda University',
-    desc:'Developed a strong foundation in Java programming and Analysis & Design of Algorithms (ADAA). Practiced object-oriented programming, exception handling, inheritance, abstraction, and problem-solving using Java. Implemented and analyzed searching, sorting, recursion, greedy algorithms, dynamic programming, graph algorithms, Prim’s algorithm, Warshall’s algorithm, Floyd’s algorithm, and subset-sum problems while focusing on time and space complexity.' },
-  { date:'2026', title:'Python & DSA Development', org:'Personal Projects',
-    desc:'Hands-on practice across Python, OOP, algorithms, data structures and problem solving.' },
-  { date:'Ongoing', title:'Web Development', org:'HTML / CSS / JavaScript',
-    desc:'Developing responsive and user-friendly web interfaces using HTML, CSS, and JavaScript. Experienced in creating structured web pages, responsive layouts, navigation systems, forms, tables, and interactive UI components. Exploring modern web development practices, API integration, client-side functionality, and full-stack application patterns while focusing on clean design, usability, performance, and maintainable code.' },
-  // TODO: add real certifications here later (do not add fake credentials).
+export const certifications = [
+  {
+    title:'HTML5',
+    category:'Frontend Development',
+    description:'Gained practical knowledge of HTML5 fundamentals, semantic elements, page structure, forms and modern web content organization. Learned to build structured and accessible web pages.',
+    skills:['HTML5','Semantic HTML','Web Fundamentals'],
+    issuer:'Infosys Springboard',
+    completed:'November 8, 2025',
+    image:'/assets/certificates/html5.png',
+  },
+  {
+    title:'CSS',
+    category:'Frontend Development',
+    description:'Developed an understanding of styling modern web interfaces using CSS, including layouts, Flexbox, Grid, positioning, responsive design and visual presentation.',
+    skills:['CSS3','Flexbox','Grid','Responsive Design'],
+    issuer:'Infosys Springboard',
+    completed:'November 19, 2025',
+    issued:'November 26, 2025',
+    image:'/assets/certificates/css.png',
+  },
+  {
+    title:'Introduction to Azure Java',
+    category:'Programming & Cloud Technologies',
+    description:'Gained introductory knowledge of Java programming and Microsoft Azure concepts, exploring programming fundamentals and cloud technology applications. Developed an understanding of how software development and cloud platforms work together.',
+    skills:['Java','Microsoft Azure','Programming Fundamentals','Cloud Computing'],
+    issuer:'Microsoft Learn',
+    completed:'December 2, 2026',
+    image:'/assets/certificates/java-azure.png',
+    verify:'https://learn.microsoft.com/en-us/users/nagarajkalburgi-9609/achievements/print/8mxry8nw',
+  },
+  {
+    title:'Git and GitHub',
+    category:'Development Tools',
+    description:'Learned version control fundamentals and collaborative development workflows using Git and GitHub, including repository management, commits, branches and code collaboration.',
+    skills:['Git','GitHub','Version Control','Collaboration'],
+    issuer:'Infosys Springboard',
+    completed:'December 15, 2025',
+    issued:'December 17, 2025',
+    image:'/assets/certificates/git-github.png',
+  },
+  {
+    title:'Agile Scrum',
+    category:'Software Development Methodology',
+    description:'Learned Agile principles and Scrum fundamentals, including sprint planning, team collaboration, iterative development, Scrum roles and continuous improvement.',
+    skills:['Agile','Scrum','Sprint Planning','Teamwork'],
+    issuer:'Infosys Springboard',
+    completed:'October 15, 2026',
+    image:'/assets/certificates/agile-scrum.png',
+  },
+  {
+    title:'AI Skills Passport',
+    category:'Artificial Intelligence',
+    description:'Explored artificial intelligence concepts and developed an introductory understanding of AI capabilities, responsible AI practices and the practical applications of AI in solving real-world problems.',
+    skills:['Artificial Intelligence','AI Fundamentals','Responsible AI'],
+    issuer:'EY and Microsoft',
+    image:'/assets/certificates/ai-skills-passport.png',
+  },
 ]
 export const achievements = [
   { value:9.05, decimals:2, label:'CGPA', caption:'Current academic performance in B.Tech CSE.' },
-  { value:1, pad:2, label:'SIH Selection', caption:'Selected for the Smart India Hackathon internal round.' },
   { value:3, pad:2, label:'Year CSE', caption:'Currently in the third year of Computer Science & Engineering.' },
-  { value:4, pad:2, label:'Portfolio Projects', caption:'Selected projects and concepts spanning analytics, DSA, smart-city systems and AI.' },
+  { value:3, pad:2, label:'Portfolio Projects', caption:'Selected projects spanning career development, DSA and AI-driven planning.' },
 ]

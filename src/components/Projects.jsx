@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform, useScroll, useReducedMotion } from 'framer-motion'
-import { ArrowRightLeft, Github, ExternalLink, X } from 'lucide-react'
+import { ArrowRightLeft, ChevronLeft, ChevronRight, Github, ExternalLink, X } from 'lucide-react'
 import { projects } from '../data/content'
 import SectionHeading, { Reveal } from './SectionHeading'
 import MagneticButton from './MagneticButton'
 function Project({ p, i }) {
-  const ref = useRef(null), lastTap = useRef(0), firstTapIndex = useRef(0), reduce = useReducedMotion()
+  const ref = useRef(null), reduce = useReducedMotion()
   const [ok, setOk] = useState(true), [photoIndex, setPhotoIndex] = useState(0), [fullscreenPhoto, setFullscreenPhoto] = useState(null)
   const photos = p.images || [p.image]
   const activePhoto = photos[photoIndex]
@@ -16,30 +16,28 @@ function Project({ p, i }) {
   const py = useTransform(scrollYProgress, [0, 1], ['-8%', '8%'])
   const move = (e) => { if (reduce || e.pointerType === 'touch') return; const r = ref.current.getBoundingClientRect(); mx.set((e.clientX - r.left) / r.width - 0.5); my.set((e.clientY - r.top) / r.height - 0.5) }
   const reset = () => { mx.set(0); my.set(0) }
-  const handlePreviewClick = (event) => {
-    const now = Date.now()
-    if (event.detail !== 0 && now - lastTap.current < 350) {
-      lastTap.current = 0
-      setPhotoIndex(firstTapIndex.current)
-      setFullscreenPhoto(photos[firstTapIndex.current])
-      return
-    }
-    firstTapIndex.current = photoIndex
-    lastTap.current = event.detail === 0 ? 0 : now
+  const changePhoto = (direction) => {
     setOk(true)
-    setPhotoIndex((index) => (index + 1) % photos.length)
+    setPhotoIndex((index) => (index + direction + photos.length) % photos.length)
   }
   useEffect(() => {
     if (!fullscreenPhoto) return
     const previousOverflow = document.body.style.overflow
-    const closeOnEscape = (event) => { if (event.key === 'Escape') setFullscreenPhoto(null) }
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setFullscreenPhoto(null)
+      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+        const nextIndex = (photoIndex + (event.key === 'ArrowRight' ? 1 : -1) + photos.length) % photos.length
+        setPhotoIndex(nextIndex)
+        setFullscreenPhoto(photos[nextIndex])
+      }
+    }
     document.body.style.overflow = 'hidden'
-    window.addEventListener('keydown', closeOnEscape)
+    window.addEventListener('keydown', handleKeyDown)
     return () => {
       document.body.style.overflow = previousOverflow
-      window.removeEventListener('keydown', closeOnEscape)
+      window.removeEventListener('keydown', handleKeyDown)
     }
-  }, [fullscreenPhoto])
+  }, [fullscreenPhoto, photoIndex, photos])
   return (
     <Reveal>
       <article ref={ref} aria-labelledby={'p' + i} className={'grid items-center gap-8 md:grid-cols-2 md:gap-14 ' + (i % 2 ? 'md:[&>*:first-child]:order-2' : '')}>
@@ -69,14 +67,24 @@ function Project({ p, i }) {
                 </motion.div>
                   : <div className="serif grid h-full place-items-center p-6 text-center text-3xl text-cream/80">{p.title}</div>}
                 {photos.length > 1 && ok && <button type="button"
-                  onClick={handlePreviewClick}
-                  aria-label="Show next photo; double-click or double-tap to view fullscreen"
+                  onClick={() => setFullscreenPhoto(activePhoto)}
+                  aria-label={'View ' + p.title + ' screenshot ' + (photoIndex + 1) + ' fullscreen'}
                   aria-haspopup="dialog"
                   className="group/photo absolute inset-0 z-10 cursor-pointer touch-manipulation focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-5px] focus-visible:outline-gold">
                   <span className="absolute bottom-4 right-4 inline-flex translate-y-1 items-center gap-2 rounded-full border border-white/30 bg-ink/75 px-3 py-2 text-xs font-semibold text-cream opacity-0 shadow-lg backdrop-blur transition duration-200 group-hover/photo:translate-y-0 group-hover/photo:opacity-100 group-focus-visible/photo:translate-y-0 group-focus-visible/photo:opacity-100">
-                    <ArrowRightLeft size={14} aria-hidden="true" /> Tap to cycle · double-tap to expand
+                    <ArrowRightLeft size={14} aria-hidden="true" /> Click to view full size
                   </span>
                 </button>}
+                {photos.length > 1 && ok && <div className="absolute bottom-4 left-4 z-20 flex items-center gap-2">
+                  <button type="button" onClick={() => changePhoto(-1)} aria-label="Show previous screenshot"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-ink/75 text-cream shadow-lg backdrop-blur transition hover:bg-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">
+                    <ChevronLeft size={18} aria-hidden="true" />
+                  </button>
+                  <button type="button" onClick={() => changePhoto(1)} aria-label="Show next screenshot"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-ink/75 text-cream shadow-lg backdrop-blur transition hover:bg-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold">
+                    <ChevronRight size={18} aria-hidden="true" />
+                  </button>
+                </div>}
               </div>
           </motion.div>
         </div>
@@ -87,7 +95,6 @@ function Project({ p, i }) {
           <ul className="mt-5 flex flex-wrap gap-2">{p.tech.map((t) => <li key={t} className="chip">{t}</li>)}</ul>
           <div className="mt-7 flex flex-wrap gap-3">
             <MagneticButton href={p.github} external><Github size={16} /> GitHub</MagneticButton>
-            {/* TODO: add live demo URL in content.js; button stays disabled until then */}
             {p.live ? <MagneticButton href={p.live} variant="ghost" external><ExternalLink size={16} /> Live demo</MagneticButton>
               : <button disabled className="inline-flex min-h-[48px] cursor-not-allowed items-center gap-2 rounded-2xl border border-dashed border-ink/25 px-6 text-sm font-semibold text-ink/50"><ExternalLink size={16} /> Live demo soon</button>}
           </div>
@@ -102,6 +109,24 @@ function Project({ p, i }) {
                 initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.98 }}
                 transition={{ duration: reduce ? 0.12 : 0.25 }}
                 className="max-h-full max-w-full object-contain" />
+              {photos.length > 1 && <>
+                <button type="button" onClick={() => {
+                  const nextIndex = (photoIndex - 1 + photos.length) % photos.length
+                  setPhotoIndex(nextIndex)
+                  setFullscreenPhoto(photos[nextIndex])
+                }} aria-label="Show previous screenshot"
+                  className="absolute left-4 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition hover:bg-white/20 focus-visible:outline-white sm:left-7">
+                  <ChevronLeft size={22} aria-hidden="true" />
+                </button>
+                <button type="button" onClick={() => {
+                  const nextIndex = (photoIndex + 1) % photos.length
+                  setPhotoIndex(nextIndex)
+                  setFullscreenPhoto(photos[nextIndex])
+                }} aria-label="Show next screenshot"
+                  className="absolute right-4 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition hover:bg-white/20 focus-visible:outline-white sm:right-7">
+                  <ChevronRight size={22} aria-hidden="true" />
+                </button>
+              </>}
               <button type="button" autoFocus onClick={() => setFullscreenPhoto(null)}
                 aria-label="Close fullscreen photo"
                 className="absolute right-4 top-4 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition hover:bg-white/20 focus-visible:outline-white sm:right-7 sm:top-7">
